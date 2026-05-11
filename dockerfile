@@ -1,7 +1,7 @@
 FROM php:8.3-fpm-alpine
 
-# Install system dependencies
-RUN apk add --no-cache \
+# Update packages and install system dependencies
+RUN apk upgrade --no-cache && apk add --no-cache \
     bash \
     git \
     curl \
