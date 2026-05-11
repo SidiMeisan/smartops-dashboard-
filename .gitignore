@@ -1,31 +1,6 @@
-# Laravel Default
-/vendor
-/node_modules
-/public/build
-/public/hot
-/storage/*.key
-/storage/pail
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-auth.json
-npm-debug.log
-yarn-error.log
-pnpm-debug.log
-
-# Environment Files
-.env
-.env.backup
-.env.production
-.env.local
-
-# Database
-/database/database.sqlite
-*.sqlite
-
 # IDE / Editor
-/.idea
-/.vscode
+.idea/
+.vscode/
 *.swp
 *.swo
 
@@ -33,23 +8,15 @@ pnpm-debug.log
 .DS_Store
 Thumbs.db
 
-# Logs
-/storage/logs/*
-*.log
-
-# Cache
-/bootstrap/cache/*.php
-/storage/framework/cache/*
-/storage/framework/sessions/*
-/storage/framework/views/*
-
 # Docker
 docker-data/
 docker-volume/
 
+# Logs
+*.log
+
 # Testing
 coverage/
-.phpunit.cache
 
 # Misc
 *.bak

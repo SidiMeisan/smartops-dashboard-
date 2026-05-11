@@ -3,9 +3,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+
     container_name: smartops-app
     restart: unless-stopped
     working_dir: /var/www
+    tty: true
 
     volumes:
       - ./laravel:/var/www
@@ -22,11 +24,23 @@ services:
       - "8000:80"
 
     volumes:
-      - ./:/var/www
+      - ./laravel:/var/www
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
 
     depends_on:
       - app
+
+    networks:
+      - smartops-network
+
+  node:
+    image: node:22-alpine
+    container_name: smartops-node
+    working_dir: /var/www
+    tty: true
+
+    volumes:
+      - ./laravel:/var/www
 
     networks:
       - smartops-network
