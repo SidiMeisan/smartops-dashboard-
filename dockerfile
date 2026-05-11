@@ -1,43 +1,32 @@
-FROM php:8.3-fpm
+FROM php:8.3-fpm-alpine
 
 # Install system dependencies
-RUN apt-get update && apt-get install -y \
+RUN apk add --no-cache \
+    bash \
     git \
     curl \
     zip \
     unzip \
-    sqlite3 \
-    libsqlite3-dev \
-    libzip-dev \
-    libpng-dev \
-    libonig-dev \
-    libxml2-dev
+    sqlite \
+    sqlite-dev \
+    oniguruma-dev \
+    libzip-dev
 
-# Install PHP extensions
+# Install PHP extensions required by Laravel
 RUN docker-php-ext-install \
     pdo \
     pdo_sqlite \
     mbstring \
-    zip \
-    exif \
-    pcntl
+    zip
 
 # Install Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # Set working directory
 WORKDIR /var/www
 
-# Copy project files
-COPY . .
-
-# Install Laravel dependencies
-RUN composer install
-
-# Set permissions
-RUN chown -R www-data:www-data /var/www/storage \
-    /var/www/bootstrap/cache
-
+# Expose PHP-FPM port
 EXPOSE 9000
 
+# Start PHP-FPM
 CMD ["php-fpm"]
